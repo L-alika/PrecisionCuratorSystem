@@ -5,3 +5,9 @@
 */*.iml
 /.gradle/
 /application.pid
+
+### Build artifacts ###
+*.jar
+*.war
+*.ear
+*.class
