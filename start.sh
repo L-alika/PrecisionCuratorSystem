@@ -1,0 +1,1 @@
+nohup java -jar eladmin-system-2.7.jar --server.port=8000 > log.out 2>&1 &

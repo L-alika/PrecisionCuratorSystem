@@ -1,0 +1,130 @@
+server:
+  port: ${SERVER_PORT:8000}
+  http2:
+    # 启用 HTTP/2 支持，提升传输效率
+    enabled: true
+  compression:
+    # 启用 GZIP 压缩，减少传输数据量
+    enabled: true
+    # 需要压缩的 MIME 类型
+    mime-types: text/html, text/xml, text/plain, application/json
+    # 最小压缩响应大小（字节）
+
+spring:
+  freemarker:
+    check-template-location: false
+  profiles:
+    # 激活的环境，生产环境使用 prod，如果需要 quartz 分布式支持，需要修改 active: prod,quartz
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  data:
+    redis:
+      repositories:
+        enabled: false
+#  pid:
+#    file: /自行指定位置/eladmin.pid
+
+  #配置 Jpa
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: true
+    properties:
+      hibernate:
+        dialect: me.zhengjie.config.DmDialect
+        # 使用大写命名策略，匹配达梦数据库的大写表名
+        physical_naming_strategy: me.zhengjie.config.UpperCasePhysicalNamingStrategy
+        show_sql: false
+        format_sql: false
+
+  redis:
+    #数据库索引
+    database: ${REDIS_DB:0}
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PWD:}
+    #连接超时时间
+    timeout: 5000
+    # 连接池配置
+    lettuce:
+      pool:
+        # 连接池最大连接数
+        max-active: 30
+        # 连接池最大阻塞等待时间（毫秒），负值表示没有限制
+        max-wait: -1
+        # 连接池中的最大空闲连接数
+        max-idle: 20
+        # 连接池中的最小空闲连接数
+        min-idle: 1
+
+task:
+  pool:
+    # 核心线程池大小
+    core-pool-size: 10
+    # 最大线程数
+    max-pool-size: 30
+    # 活跃时间
+    keep-alive-seconds: 60
+    # 队列容量
+    queue-capacity: 50
+
+#邮箱验证码有效时间/秒
+code:
+  expiration: 300
+
+#短信接码服务配置
+sms:
+  api:
+    # 是否使用模拟模式（生产环境设为false）
+    mock: false
+    # 接码平台API配置
+    providers:
+      # 平台1配置示例
+      - name: "platform1"
+        url: "https://api.platform1.com/sms"
+        project_id: "your_project_id"
+        api_key: "your_api_key"
+      # 平台2配置示例
+      - name: "platform2"
+        url: "https://api.platform2.com/verification"
+        project_id: "your_project_id"
+        api_key: "your_api_key"
+
+#定时任务自动启动配置（暂时禁用，等达梦数据库表问题解决后启用）
+quartz:
+  auto-start: false
+
+#密码加密传输，前端公钥加密，后端私钥解密
+rsa:
+  private_key: MIICdgIBADANBgkqhkiG9w0BAQEFAASCAmAwggJcAgEAAoGBAIk30N36ENFldKcr//ppYvGAhorouDq7V+hLOqejRg95VmQknVd+1Hip7uKtN5WLni1qQe0/Qy54F7+k4HSpR1E8BeThUdT6DlWepK5SdK1x4DHbmuffsswZICqAnV33/PPthBelGJapNvnCcxcJzU65bwNEEwvJVyhGy+EAovaVAgMBAAECgYBG+MieV13lgE1Cvf5LHcEgWjK8nDvVnNqN+oMe+9Mb481sRIfhHmd09afqNF+AiNNKeCAbPtJXsaPO6s9xZ7DLq7DnTwuT86B8rbDFFeLupjOApff/1cBoDuwzV/5Pj+9uQWnhgh6nBOyQ5Z+x+PUhPHeTcv3dbKyux0fN985cAQJBAOqQKc//B2k1yOiYYUHJ9ITceRheYRP7ThSwjcpFE8IYG3kEQfoUuGN5IY72XwPEwmSmtXdb46Xboqh3f4MlUwECQQCVwirfRnhaDPufawIqATMZJiN+4DGXu4bQMeCyUIeMYgAqi9nWPkLymf7C/chx4wrCc18ZAZ6GNIrG51bGxKeVAkB1HmRyQYGey8c0NBmjssYPrNIeE8nfI0S6WemCTHlwGX9mLnUO/FeQ+4OBEY0hoZX6ka7cGRqSzxbpjTky72kBAkB9ITK/Qlt3KpfoGPpC7KOsZMCN13e4hzjapoJPm5fWhWAMLLREHdvEZ0WF2ZTtC77GwK158G9rRWWbUlqgVFqNAkEAqs5mMp8t1tM3oYFnjw5k3VtpEv8fQJv7lzpYC0zZmRn/hZZoM3T1IJmz6CmH7+N61RkjKcq/grlq9oWLgAHb8w==
+
+# 安全配置
+security:
+  config:
+    # 是否显示详细的登录错误信息（用户体验优先）
+    # true: 区分"用户名不存在"和"密码错误"
+    # false: 统一提示"用户名或密码不正确"（安全性优先，默认）
+    show-detailed-login-errors: true
+    # 是否记录登录失败尝试
+    log-login-failures: true
+
+# 测试专用：时间相关Bug配置（仅用于压力测试和学习，生产环境必须设为false）
+test-bug:
+  # 全局开关，控制所有测试Bug是否启用
+  enabled: false
+  # 是否允许清理API无需认证（测试环境便利功能）
+  allow-cleanup-without-auth: false
+  # 内存泄漏测试：无限增长的缓存
+  memory-leak:
+    enabled: false
+    # 每次请求添加的数据量（KB）
+    data-size-kb: 1000
+  # 线程泄漏：创建不关闭的线程
+  thread-leak:
+    enabled: false
+    # 每次创建的线程数
+    threads-per-request: 1
+  # CPU泄漏测试：后台死循环
+  cpu-leak:
+    enabled: false
+    # 后台死循环线程数
+    thread-count: 2

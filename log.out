@@ -1,0 +1,69 @@
+       _                 _           _
+      | |               | |         (_)
+   ___| |______ __ _  __| |_ __ ___  _ _ __
+  / _ | |______/ _` |/ _` | '_ ` _ \| | '_ \
+ |  __| |     | (_| | (_| | | | | | | | | | |
+  \___|_|      \__,_|\__,_|_| |_| |_|_|_| |_|
+
+ :: Spring Boot ::       (v2.6.4)
+elAdmin- [31m2026-05-07 13:35:21[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mme.zhengjie.AppRun[0;39m - Starting AppRun v2.7 using Java 11.0.30 on WIN-9NBN8PG978M with PID 29712 (D:\Alika_\projects\Precision-Curator-System\eladmin-master\eladmin-system-2.7.jar started by Administrator in D:\Alika_\projects\Precision-Curator-System\eladmin-master)
+elAdmin- [31m2026-05-07 13:35:21[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mme.zhengjie.AppRun[0;39m - The following 1 profile is active: "dev"
+elAdmin- [31m2026-05-07 13:35:26[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.a.coyote.http11.Http11NioProtocol[0;39m - The ["http-nio-8000"] connector has been configured to support HTTP upgrade to [h2c]
+elAdmin- [31m2026-05-07 13:35:26[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.a.coyote.http11.Http11NioProtocol[0;39m - Initializing ProtocolHandler ["http-nio-8000"]
+elAdmin- [31m2026-05-07 13:35:26[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.a.catalina.core.StandardService[0;39m - Starting service [Tomcat]
+elAdmin- [31m2026-05-07 13:35:26[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.a.catalina.core.StandardEngine[0;39m - Starting Servlet engine: [Apache Tomcat/9.0.83]
+elAdmin- [31m2026-05-07 13:35:27[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mc.a.d.s.b.a.DruidDataSourceAutoConfigure[0;39m - Init DruidDataSource
+elAdmin- [31m2026-05-07 13:35:28[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mc.alibaba.druid.pool.DruidDataSource[0;39m - {dataSource-1} inited
+elAdmin- [31m2026-05-07 13:35:29[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.h.jpa.internal.util.LogHelper[0;39m - HHH000204: Processing PersistenceUnitInfo [name: default]
+elAdmin- [31m2026-05-07 13:35:29[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.hibernate.Version[0;39m - HHH000412: Hibernate ORM core version 5.6.15.Final
+elAdmin- [31m2026-05-07 13:35:30[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.h.annotations.common.Version[0;39m - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+elAdmin- [31m2026-05-07 13:35:30[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.hibernate.dialect.Dialect[0;39m - HHH000400: Using dialect: me.zhengjie.config.DmDialect
+elAdmin- [31m2026-05-07 13:35:31[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.h.e.t.j.p.i.JtaPlatformInitiator[0;39m - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+elAdmin- [31m2026-05-07 13:35:33[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.redisson.Version[0;39m - Redisson 3.17.1
+elAdmin- [31m2026-05-07 13:35:34[0;39m [32m[redisson-netty-2-5][0;39m [34mINFO [0;39m [1;35mo.r.c.pool.MasterConnectionPool[0;39m - 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+elAdmin- [31m2026-05-07 13:35:34[0;39m [32m[redisson-netty-2-4][0;39m [34mINFO [0;39m [1;35mo.r.c.p.MasterPubSubConnectionPool[0;39m - 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+elAdmin- [31m2026-05-07 13:35:35[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.quartz.impl.StdSchedulerFactory[0;39m - Using default implementation for ThreadExecutor
+elAdmin- [31m2026-05-07 13:35:35[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.quartz.core.SchedulerSignalerImpl[0;39m - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+elAdmin- [31m2026-05-07 13:35:35[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.quartz.core.QuartzScheduler[0;39m - Quartz Scheduler v.2.3.2 created.
+elAdmin- [31m2026-05-07 13:35:35[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.quartz.simpl.RAMJobStore[0;39m - RAMJobStore initialized.
+elAdmin- [31m2026-05-07 13:35:35[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.quartz.core.QuartzScheduler[0;39m - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+elAdmin- [31m2026-05-07 13:35:35[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.quartz.impl.StdSchedulerFactory[0;39m - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+elAdmin- [31m2026-05-07 13:35:35[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.quartz.impl.StdSchedulerFactory[0;39m - Quartz scheduler version: 2.3.2
+elAdmin- [31m2026-05-07 13:35:35[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.quartz.core.QuartzScheduler[0;39m - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@2820b369
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.a.coyote.http11.Http11NioProtocol[0;39m - Starting ProtocolHandler ["http-nio-8000"]
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [31mWARN [0;39m [1;35mo.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext[0;39m - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'; nested exception is org.springframework.boot.web.server.PortInUseException: Port 8000 is already in use
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mme.zhengjie.service.TestBugService[0;39m - 清理测试Bug资源...
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.quartz.core.QuartzScheduler[0;39m - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.quartz.core.QuartzScheduler[0;39m - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35morg.quartz.core.QuartzScheduler[0;39m - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mc.alibaba.druid.pool.DruidDataSource[0;39m - {dataSource-1} closing ...
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mc.alibaba.druid.pool.DruidDataSource[0;39m - {dataSource-1} closed
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.a.coyote.http11.Http11NioProtocol[0;39m - Pausing ProtocolHandler ["http-nio-8000"]
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.a.catalina.core.StandardService[0;39m - Stopping service [Tomcat]
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [31mWARN [0;39m [1;35mo.a.c.loader.WebappClassLoaderBase[0;39m - The web application [ROOT] appears to have started a thread named [P6SpyOutageThread] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@11.0.30/java.lang.Thread.sleep(Native Method)
+ com.p6spy.engine.outage.P6OutageDetector.run(P6OutageDetector.java:84)
+ java.base@11.0.30/java.lang.Thread.run(Thread.java:829)
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.a.coyote.http11.Http11NioProtocol[0;39m - Stopping ProtocolHandler ["http-nio-8000"]
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [34mINFO [0;39m [1;35mo.a.coyote.http11.Http11NioProtocol[0;39m - Destroying ProtocolHandler ["http-nio-8000"]
+elAdmin- [31m2026-05-07 13:35:39[0;39m [32m[main][0;39m [1;31mERROR[0;39m [1;35mo.s.b.d.LoggingFailureAnalysisReporter[0;39m - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8000 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8000 or configure this application to listen on another port.
+

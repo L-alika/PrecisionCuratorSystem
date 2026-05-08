@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>后台登录 - 精准策展人系统</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsencrypt@3.3.2/bin/jsencrypt.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00685e',
+                        'primary-container': '#008377',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-teal-gradient {
+            background: linear-gradient(135deg, #00685e 0%, #008377 100%);
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .shake-animation {
+            animation: shake 0.5s ease-in-out;
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .bg-fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .captcha-canvas {
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .captcha-canvas:hover {
+            border-color: #00685e;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex relative">
+    <!-- 背景图 -->
+    <img src="https://images.unsplash.com/photo-1557683316-973673baf926?w=1920&q=80" alt="Background" class="bg-fullscreen">
+
+    <!-- 背景叠加层 -->
+    <div class="fixed inset-0 bg-slate-900/40 z-10"></div>
+
+    <!-- 登录区域 -->
+    <div class="w-full flex items-center justify-center p-8 relative z-20">
+        <div class="w-full max-w-md relative z-10">
+
+            <!-- 登录卡片 -->
+            <div class="bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl shadow-primary/20 p-8 border border-white/20 relative overflow-hidden">
+                <!-- 顶部装饰条 -->
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-primary-container"></div>
+
+                <div class="mb-10 text-center relative z-10">
+                    <!-- 简约Logo -->
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 transition-transform hover:scale-105">
+                        <span class="material-symbols-outlined text-2xl text-primary">admin_panel_settings</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">管理员登录</h2>
+                    <p class="text-sm text-slate-600">请使用您的管理员账号登录系统</p>
+                </div>
+
+                <!-- 登录表单 -->
+                <form id="loginForm" class="space-y-6" onsubmit="handleLogin(event)">
+                    <!-- 账号输入 -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">
+                            <span class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg text-primary">person</span>
+                                管理员账号
+                            </span>
+                        </label>
+                        <div class="relative">
+                            <input
+                                type="text"
+                                id="username"
+                                class="w-full h-12 pl-12 pr-4 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all text-sm"
+                                placeholder="请输入管理员账号"
+                                required
+                            >
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors focus-within:text-primary">badge</span>
+                        </div>
+                    </div>
+
+                    <!-- 密码输入 -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">
+                            <span class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg text-primary">lock</span>
+                                登录密码
+                            </span>
+                        </label>
+                        <div class="relative">
+                            <input
+                                type="password"
+                                id="password"
+                                class="w-full h-12 pl-12 pr-12 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all text-sm"
+                                placeholder="请输入登录密码"
+                                required
+                            >
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors focus-within:text-primary">lock</span>
+                            <button
+                                type="button"
+                                onclick="togglePassword()"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                            >
+                                <span class="material-symbols-outlined" id="passwordToggleIcon">visibility_off</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 验证码 -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">
+                            <span class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg text-primary">verified_user</span>
+                                验证码
+                            </span>
+                        </label>
+                        <div class="flex gap-3">
+                            <div class="relative flex-1">
+                                <input
+                                    type="text"
+                                    id="captcha"
+                                    class="w-full h-12 pl-12 pr-4 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all text-sm"
+                                    placeholder="请输入验证码"
+                                    required
+                                >
+                                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors focus-within:text-primary">key</span>
+                            </div>
+                            <canvas id="captchaCanvas" class="captcha-canvas h-12 w-32" onclick="refreshCaptcha()"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 记住我 & 忘记密码 -->
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="rememberMe" class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary">
+                            <span class="text-sm text-slate-600">记住我</span>
+                        </label>
+                        <a href="#" class="text-sm text-primary hover:underline">忘记密码？</a>
+                    </div>
+
+                    <!-- 错误提示 -->
+                    <div id="errorMessage" class="hidden bg-red-50 border border-red-200 rounded-xl p-4">
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-red-500 shrink-0">error</span>
+                            <div>
+                                <p class="text-sm font-semibold text-red-700">登录失败</p>
+                                <p class="text-sm text-red-600" id="errorText"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 登录按钮 -->
+                    <button
+                        type="submit"
+                        id="loginBtn"
+                        class="w-full h-12 bg-primary text-white font-semibold rounded-lg hover:bg-primary-container transition-all duration-300 flex items-center justify-center gap-2 shadow-sm hover:shadow-md active:scale-98"
+                    >
+                        <span class="material-symbols-outlined">login</span>
+                        <span id="loginBtnText">立即登录</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="mt-4 text-center">
+                <p class="text-xs text-slate-500">© 2026 精准策展人系统</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let RSA_PUBLIC_KEY = '';
+        let captchaInfo = { uuid: '', code: '' };
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initPage();
+        });
+
+        // 初始化页面
+        async function initPage() {
+            try {
+                // 并行获取公钥和验证码
+                await Promise.all([
+                    getPublicKey(),
+                    refreshCaptcha()
+                ]);
+                loadSavedCredentials();
+            } catch (error) {
+                console.error('初始化失败:', error);
+                showError('页面初始化失败，请刷新重试');
+            }
+        }
+
+        // 获取RSA公钥
+        async function getPublicKey() {
+            try {
+                const response = await fetch('/api/publicKey');
+                if (!response.ok) throw new Error('获取公钥失败');
+
+                const data = await response.json();
+                RSA_PUBLIC_KEY = data.publicKey;
+
+                if (!RSA_PUBLIC_KEY) {
+                    throw new Error('公钥为空');
+                }
+            } catch (error) {
+                console.error('获取公钥失败:', error);
+                throw new Error('获取加密密钥失败');
+            }
+        }
+        let loginAttempts = 0;
+        const MAX_ATTEMPTS = 5;
+        let isLocked = false;
+        let lockTimeRemaining = 0;
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            refreshCaptcha();
+            loadSavedCredentials();
+        });
+
+        // 刷新验证码
+        async function refreshCaptcha() {
+            try {
+                const response = await fetch('/auth/code');
+                if (!response.ok) throw new Error('获取验证码失败');
+
+                const data = await response.json();
+                captchaInfo.uuid = data.uuid;
+
+                // 绘制验证码
+                const canvas = document.getElementById('captchaCanvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                img.onload = function() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                };
+                img.src = 'data:image/png;base64,' + data.img;
+
+            } catch (error) {
+                console.error('获取验证码失败:', error);
+                showError('获取验证码失败，请稍后重试');
+            }
+        }
+
+        // 切换密码显示
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('passwordToggleIcon');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.textContent = 'visibility';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.textContent = 'visibility_off';
+            }
+        }
+
+        // RSA加密
+        function encryptPassword(password) {
+            try {
+                if (!RSA_PUBLIC_KEY) {
+                    throw new Error('RSA公钥未初始化');
+                }
+
+                const encrypt = new JSEncrypt();
+                // JSEncrypt需要PEM格式的公钥
+                const pemPublicKey = `-----BEGIN PUBLIC KEY-----
+${RSA_PUBLIC_KEY}
+-----END PUBLIC KEY-----`;
+                encrypt.setPublicKey(pemPublicKey);
+
+                const encrypted = encrypt.encrypt(password);
+                if (!encrypted) {
+                    throw new Error('加密失败');
+                }
+
+                return encrypted;
+            } catch (error) {
+                console.error('密码加密失败:', error);
+                throw new Error('密码加密失败');
+            }
+        }
+
+        // 处理登录
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            if (isLocked) {
+                showError(`账号已锁定，请 ${lockTimeRemaining} 秒后重试`);
+                return;
+            }
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const captcha = document.getElementById('captcha').value.trim();
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            // 基本验证
+            if (!username || !password) {
+                showError('请输入账号和密码');
+                return;
+            }
+
+            if (!captcha) {
+                showError('请输入验证码');
+                return;
+            }
+
+            // 隐藏错误提示
+            document.getElementById('errorMessage').classList.add('hidden');
+
+            // 显示加载状态
+            const loginBtn = document.getElementById('loginBtn');
+            const loginBtnText = document.getElementById('loginBtnText');
+            loginBtn.disabled = true;
+            loginBtnText.textContent = '登录中...';
+
+            try {
+                // RSA加密密码
+                const encryptedPassword = encryptPassword(password);
+
+                // 调用登录API
+                const response = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: encryptedPassword,
+                        code: captcha,
+                        uuid: captchaInfo.uuid
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.token) {
+                    // 登录成功
+                    handleLoginSuccess(data, rememberMe);
+                } else {
+                    // 登录失败
+                    handleLoginFailure(data.message || '登录失败，请检查账号密码');
+                }
+
+            } catch (error) {
+                console.error('登录错误:', error);
+                handleLoginFailure('网络错误，请稍后重试');
+            }
+        }
+
+        // 处理登录成功
+        function handleLoginSuccess(data, rememberMe) {
+            // 保存token
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('user', JSON.stringify(data.user));
+
+            // 记住我功能
+            if (rememberMe) {
+                const username = document.getElementById('username').value;
+                localStorage.setItem('rememberedUsername', username);
+            } else {
+                localStorage.removeItem('rememberedUsername');
+            }
+
+            // 跳转到首页
+            alert('登录成功！');
+            window.location.href = '/';
+        }
+
+        // 处理登录失败
+        function handleLoginFailure(message) {
+            loginAttempts++;
+            refreshCaptcha();
+            document.getElementById('captcha').value = '';
+
+            if (loginAttempts >= MAX_ATTEMPTS) {
+                // 锁定账号
+                isLocked = true;
+                lockTimeRemaining = 30 * 60; // 30分钟
+
+                showError(`连续登录失败次数过多，账号已被锁定30分钟`);
+                startLockTimer();
+
+                // 震动动画
+                document.getElementById('loginForm').classList.add('shake-animation');
+                setTimeout(() => {
+                    document.getElementById('loginForm').classList.remove('shake-animation');
+                }, 500);
+            } else {
+                showError(`${message}（剩余尝试次数：${MAX_ATTEMPTS - loginAttempts}）`);
+            }
+
+            // 重置按钮状态
+            const loginBtn = document.getElementById('loginBtn');
+            const loginBtnText = document.getElementById('loginBtnText');
+            loginBtn.disabled = false;
+            loginBtnText.textContent = '立即登录';
+        }
+
+        // 显示错误信息
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            errorText.textContent = message;
+            errorDiv.classList.remove('hidden');
+        }
+
+        // 锁定倒计时
+        function startLockTimer() {
+            const interval = setInterval(() => {
+                lockTimeRemaining--;
+
+                if (lockTimeRemaining <= 0) {
+                    clearInterval(interval);
+                    isLocked = false;
+                    loginAttempts = 0;
+                    document.getElementById('errorMessage').classList.add('hidden');
+                    alert('账号锁定已解除，请重新登录');
+                } else {
+                    const minutes = Math.floor(lockTimeRemaining / 60);
+                    const seconds = lockTimeRemaining % 60;
+                    document.getElementById('errorText').textContent =
+                        `账号已锁定，请 ${minutes}:${seconds.toString().padStart(2, '0')} 后重试`;
+                }
+            }, 1000);
+        }
+
+        // 加载保存的凭据
+        function loadSavedCredentials() {
+            const rememberedUsername = localStorage.getItem('rememberedUsername');
+            if (rememberedUsername) {
+                document.getElementById('username').value = rememberedUsername;
+                document.getElementById('rememberMe').checked = true;
+            }
+        }
+
+        // 回车键支持
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleLogin(e);
+            }
+        });
+    </script>
+</body>
+</html>

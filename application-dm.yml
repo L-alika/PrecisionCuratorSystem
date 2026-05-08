@@ -1,0 +1,43 @@
+# 达梦数据库专用配置
+# 如果遇到连接问题，尝试以下几种连接格式
+
+spring:
+  datasource:
+    druid:
+      # 方案1: 标准格式（当前使用）
+      # url: jdbc:p6spy:dm://localhost:5236/PrecisionCuratorSystem
+
+      # 方案2: 不指定数据库名，使用默认模式
+      # url: jdbc:p6spy:dm://localhost:5236
+
+      # 方案3: 使用 SYSDBA 作为模式名
+      # url: jdbc:p6spy:dm://localhost:5236/SYSDBA
+
+      # 方案4: 带额外参数
+      url: jdbc:p6spy:dm://localhost:5236?serverTimezone=Asia/Shanghai&characterEncoding=utf8&useSSL=false&schema=SYSDBA
+
+      username: SYSDBA
+      password: SYSDBA@123
+
+      # 达梦数据库特有的连接池配置
+      # 连接超时设置
+      connect-timeout: 3000
+      # 网络超时
+      network-timeout: 3000
+      # socket超时
+      socket-timeout: 3000
+
+# 达梦数据库 JPA 配置
+jpa:
+  hibernate:
+    ddl-auto: none
+  open-in-view: true
+  properties:
+    hibernate:
+      # 使用达梦方言
+      dialect: org.hibernate.dialect.DmDialect
+      # 显示SQL语句（调试用）
+      show_sql: true
+      format_sql: true
+      # 达梦数据库特殊配置
+      default_schema: SYSDBA
